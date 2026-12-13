@@ -2,20 +2,22 @@
     <div>
       <!-- Support banner -->
       <div class="bg-amber-50 border-l-4 border-amber-500 p-4 mb-6 rounded-md">
-        <div class="flex items-start gap-3">
-          <div class="flex-shrink-0">
-            <span class="inline-flex items-center justify-center h-9 w-9 rounded-full bg-amber-600 text-white">
-              <Headphones class="w-5 h-5" />
-            </span>
-          </div>
-          <div class="flex-1">
-            <p class="text-sm font-semibold text-amber-800">
-              Need faster approval?
-            </p>
-            <p class="text-sm text-amber-700 mt-1">
-              Contact our support team to speed up your order approval and get your tracking ID faster.
-            </p>
-          </div>
+        <div class="flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-start gap-3">
+                <div class="flex-shrink-0">
+                  <span class="inline-flex items-center justify-center h-9 w-9 rounded-full bg-amber-600 text-white">
+                    <Headphones class="w-5 h-5" />
+                  </span>
+                </div>
+                <div class="flex-1">
+                  <p class="text-sm font-semibold text-amber-800">
+                    Need faster approval?
+                  </p>
+                  <p class="text-sm text-amber-700 mt-1">
+                    Contact our support team to speed up your order approval and get your tracking ID faster.
+                  </p>
+                </div>
+            </div>
           <button
           
             @click="openTawkChat"
