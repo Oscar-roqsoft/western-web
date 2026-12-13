@@ -69,6 +69,12 @@ export const useStore = defineStore('Crypto', () => {
       backFile: null,
       selfieFile: null,
     },
+   
+    goldPrice: { price: 0, change24h: 0, updatedAt: null },
+    goldPackages: [],
+    userGoldOrders: [],
+    allGoldOrders: [],
+    isFetchingGold: false,
   });
 
     const setUser = (payload)=>{
@@ -122,6 +128,14 @@ export const useStore = defineStore('Crypto', () => {
   const setgrants = (payload) => {
     state.grants = payload
   }
+
+
+  // actions additions
+const setGoldPrice = (priceData) =>  { return state.goldPrice = priceData }
+ 
+const setGoldPackages = (packages) => { return state.goldPackages = packages }
+const setUserGoldOrders = (orders) => { return state.userGoldOrders = orders }
+const setAllGoldOrders = (orders) => { return state.allGoldOrders = orders }
  
 
   const clearUser =()=>{
@@ -186,7 +200,11 @@ export const useStore = defineStore('Crypto', () => {
       selfieFile: null,
     }
     state.currentStep = 1
-   
+    state.goldPrice = { price: 0, change24h: 0, updatedAt: null }
+    state.goldPackages = []
+    state.userGoldOrders = []
+    state.allGoldOrders = []
+    state.isFetchingGold = false
 
   }
 
@@ -209,7 +227,11 @@ export const useStore = defineStore('Crypto', () => {
     setallCardDetails,
     setnotification,
     setsecuredWallets,
-    setgrants
+    setgrants,
+    setGoldPrice,
+    setGoldPackages,
+    setUserGoldOrders,
+    setAllGoldOrders,
     
   }
 

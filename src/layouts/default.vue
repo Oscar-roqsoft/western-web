@@ -87,6 +87,27 @@
               <Gift class="menu-icon"/>
               Claim Grant
             </NuxtLink>
+
+            <!-- <NuxtLink
+             v-if="pinia.state.user?.name != 'admin'"
+              @click="sidebarOpen = false"
+              to="/dashboard/gold"
+              :class="['menu-item', route.path === '/dashboard/gold' ? 'active-menu' : '']"
+              active-class="active"
+            >
+              <Coins class="menu-icon" />
+              <span>Gold Trading</span>
+            </NuxtLink> -->
+
+            <NuxtLink
+             v-if="pinia.state.user?.name == 'admin'"
+              @click="sidebarOpen = false"
+              to="/dashboard/admin/gold"
+              :class="['menu-item', route.path === '/dashboard/admin/gold' ? 'active-menu' : '']"
+            >
+              <Coins class="menu-icon" />
+              Gold Management
+            </NuxtLink>
   
             <NuxtLink
              v-if="pinia.state.user?.name != 'admin'"
@@ -146,6 +167,8 @@
               <ArrowLeftRight class="menu-icon"/>
               Transactions
             </NuxtLink>
+
+           
             <NuxtLink
              v-if="pinia.state.user?.name == 'admin'"
               @click="sidebarOpen = false"
@@ -332,7 +355,8 @@
     DollarSign,
     HelpCircle,
     ArrowDownToLine,
-    Gift
+    Gift,
+    Coins
 
   } from 'lucide-vue-next'
   
