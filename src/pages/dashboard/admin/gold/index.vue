@@ -110,7 +110,6 @@
       </div>
     </div>
   </template>
-  
   <script setup>
   import { ref, computed, onMounted } from 'vue'
   import { Coins, Check, X, RefreshCcw } from 'lucide-vue-next'
@@ -129,16 +128,21 @@
   
   const orders = computed(() => pinia.state.allGoldOrders || [])
   
+  /* Only these exact statuses are processed. */
   const isProcessed = (status = '') => {
-    const s = status.toLowerCase()
-    return s.includes('approv') || s.includes('reject') || s.includes('complete')
+    const s = String(status).toLowerCase().trim()
+    return s === 'approved' || s === 'rejected' || s === 'completed'
   }
   
+  /* Alternatively — preferred: explicit pending check. */
+  const isPending = (status = '') =>
+    String(status).toLowerCase().trim() === 'pending admin approval'
+  
   const statusClass = (status = '') => {
-    const s = status.toLowerCase()
-    if (s.includes('pending')) return 'bg-yellow-100 text-yellow-700'
-    if (s.includes('approv')) return 'bg-green-100 text-green-700'
-    if (s.includes('reject')) return 'bg-red-100 text-red-700'
+    const s = String(status).toLowerCase().trim()
+    if (s === 'pending admin approval') return 'bg-yellow-100 text-yellow-700'
+    if (s === 'approved') return 'bg-green-100 text-green-700'
+    if (s === 'rejected') return 'bg-red-100 text-red-700'
     return 'bg-gray-100 text-gray-700'
   }
   
