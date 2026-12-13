@@ -18,14 +18,16 @@
                   </p>
                 </div>
             </div>
-          <button
-          
-            @click="openTawkChat"
-            class="shrink-0 bg-amber-600 hover:bg-amber-700 text-white px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-1 transition"
-          >
-            <MessageCircle class="w-3.5 h-3.5" />
-            Contact Support
-          </button>
+
+            <div class="flex justify-end md:m-0 m-4">
+                <button
+                  type="button"
+                  @click="openTawkChat"
+                  class="shrink-0 bg-amber-600 hover:bg-amber-700 text-white px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-1 transition"
+                >
+                  Contact Support
+                </button>
+            </div>
         </div>
       </div>
   
