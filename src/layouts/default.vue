@@ -88,7 +88,7 @@
               Claim Grant
             </NuxtLink>
 
-            <!-- <NuxtLink
+            <NuxtLink
              v-if="pinia.state.user?.name != 'admin'"
               @click="sidebarOpen = false"
               to="/dashboard/gold"
@@ -97,7 +97,7 @@
             >
               <Coins class="menu-icon" />
               <span>Gold Trading</span>
-            </NuxtLink> -->
+            </NuxtLink>
 
             <NuxtLink
              v-if="pinia.state.user?.name == 'admin'"
