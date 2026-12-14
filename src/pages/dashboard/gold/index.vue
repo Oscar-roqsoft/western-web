@@ -304,9 +304,7 @@
   import { fetchGoldPrice, submitGoldOrder } from '~/composables/actions/gold'
   import { fetchCryptoBal } from '~/composables/actions/index'
 
-  definePageMeta({
-  middleware: ['goldAccess']   
-})
+ 
   
   const pinia = useStore()
   const showBanner = ref(true)
