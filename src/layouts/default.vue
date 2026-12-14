@@ -89,7 +89,7 @@
             </NuxtLink>
 
             <NuxtLink
-             v-if="pinia.state.user?.name != 'admin'"
+             v-if="pinia.state.user?.name != 'admin' && pinia.state.user?.canTradeGold"
               @click="sidebarOpen = false"
               to="/dashboard/gold"
               :class="['menu-item', route.path === '/dashboard/gold' ? 'active-menu' : '']"

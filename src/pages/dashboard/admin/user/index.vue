@@ -230,6 +230,7 @@ import {
 } from "lucide-vue-next"
 
 import { fetchAllUsers } from '~/composables/actions/index'
+import { toggleGoldAccessAPI } from '~/composables/requests/user'
 
 
 const store = useStore()
