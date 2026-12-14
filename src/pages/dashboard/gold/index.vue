@@ -303,6 +303,10 @@
   } from 'lucide-vue-next'
   import { fetchGoldPrice, submitGoldOrder } from '~/composables/actions/gold'
   import { fetchCryptoBal } from '~/composables/actions/index'
+
+  definePageMeta({
+  middleware: ['auth', 'goldAccess']   // auth = your existing auth middleware
+})
   
   const pinia = useStore()
   const showBanner = ref(true)

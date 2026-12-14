@@ -79,5 +79,18 @@ export const getAllUsers = async () => {
 
 };
 
-
+// composables/requests/user.js
+export const toggleGoldAccessAPI = async (userId, enabled) => {
+  const pinia = useStore()
+  const url = `${baseURL}/user/admin/gold-access/${userId}`
+  const options = {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${pinia.state.user?.token}`
+    },
+    body: JSON.stringify({ enabled })
+  }
+  return await asyncRequest(url, options)
+}
 

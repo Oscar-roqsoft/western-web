@@ -170,6 +170,20 @@
                       <button class="action-btn text-red-500">
                         <Ban class="icon"/>
                       </button>
+
+                      <td class="text-center">
+                        <button
+                          @click="toggleGold(user)"
+                          :disabled="togglingId === user._id"
+                          class="relative inline-flex h-6 w-11 items-center rounded-full transition"
+                          :class="user.canTradeGold ? 'bg-green-500' : 'bg-gray-300'"
+                        >
+                          <span
+                            class="inline-block h-4 w-4 transform rounded-full bg-white transition"
+                            :class="user.canTradeGold ? 'translate-x-6' : 'translate-x-1'"
+                          />
+                        </button>
+                      </td>
       
                     </div>
       
@@ -239,8 +253,25 @@ const statusFilter = ref("")
 const users = computed(() => {
   if (!store.state.adminUsers) return []
   return Object.values(store.state.adminUsers).reverse()
+
+
 })
 
+
+const togglingId = ref(null)
+
+const toggleGold = async (user) => {
+  togglingId.value = user._id
+  try {
+    const res = await toggleGoldAccessAPI(user._id, !user.canTradeGold)
+    if (res.success) {
+      // Optimistic update
+      user.canTradeGold = !user.canTradeGold
+    }
+  } finally {
+    togglingId.value = null
+  }
+}
 
 
 const openUser = (user) => {
