@@ -32,168 +32,156 @@
       <!-- TABLE -->
       <div class="bg-white rounded-xl shadow overflow-scroll">
   
+       
         <table class="w-full text-sm">
-  
-          <thead class="bg-gray-100 text-gray-600">
-            <tr>
-              <th class="th">User</th>
-              <th class="th">Country</th>
-              <th class="th">Phone</th>
-              <th class="th ">Status</th>
-              <th class="th text-right">Actions</th>
-            </tr>
-          </thead>
-  
-          <tbody>
 
-            <tr v-if="loading">
+        <thead class="bg-gray-100 text-gray-600">
+          <tr>
+            <th class="th">User</th>
+            <th class="th">Country</th>
+            <th class="th">Phone</th>
+            <th class="th">Status</th>
+            <th class="th text-center">Gold Trading</th>
+            <th class="th text-right">Actions</th>
+          </tr>
+        </thead>
 
-              <tr
-                v-for="i in 6"
-                :key="i"
-                class="border-b"
-              >
+        <tbody>
+
+          <!-- LOADING SKELETON -->
+          <template v-if="loading">
+            <tr v-for="i in 6" :key="i" class="border-b">
 
               <td class="td">
                 <div class="flex items-center gap-3">
-
                   <div class="skeleton w-10 h-10 rounded-full"></div>
 
                   <div>
                     <div class="skeleton h-4 w-32 mb-2"></div>
                     <div class="skeleton h-3 w-40"></div>
                   </div>
-
                 </div>
               </td>
-
 
               <td class="td">
                 <div class="skeleton h-4 w-20"></div>
               </td>
 
-
               <td class="td">
                 <div class="skeleton h-4 w-24"></div>
               </td>
-
 
               <td class="td">
                 <div class="skeleton h-5 w-20 rounded"></div>
               </td>
 
-
-              <td class="td text-right">
-
-              <div class="flex gap-2 justify-end">
-
-              <div class="skeleton w-8 h-8 rounded"></div>
-
-              <div class="skeleton w-8 h-8 rounded"></div>
-
-              <div class="skeleton w-8 h-8 rounded"></div>
-
-              </div>
-
+              <td class="td text-center">
+                <div class="skeleton h-6 w-11 rounded-full mx-auto"></div>
               </td>
 
-
-              </tr>
+              <td class="td">
+                <div class="flex gap-2 justify-end">
+                  <div class="skeleton w-8 h-8 rounded"></div>
+                  <div class="skeleton w-8 h-8 rounded"></div>
+                  <div class="skeleton w-8 h-8 rounded"></div>
+                </div>
+              </td>
 
             </tr>
+          </template>
 
-  
+          <!-- USER DATA -->
+          <template v-else>
+            <tr
+              v-for="user in filteredUsers"
+              :key="user._id"
+              class="border-b hover:bg-gray-50"
+            >
 
+              <!-- USER -->
+              <td class="td">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-indigo-500 text-white flex items-center justify-center">
+                    {{ user?.name?.charAt(0) }}
+                  </div>
 
+                  <div>
+                    <p class="font-semibold">{{ user?.name }}</p>
+                    <p class="text-gray-400 text-xs">{{ user?.email }}</p>
+                  </div>
+                </div>
+              </td>
 
-                <tr
-                  v-for="user in filteredUsers"
-                  :key="user._id"
-                  class="border-b hover:bg-gray-50"
+              <!-- COUNTRY -->
+              <td class="td">
+                {{ user?.country }}
+              </td>
+
+              <!-- PHONE -->
+              <td class="td font-semibold">
+                {{ user?.phone }}
+              </td>
+
+              <!-- STATUS -->
+              <td class="td">
+                <span
+                  :class="[
+                    'px-2 py-1 rounded text-xs font-semibold',
+                    user?.twoFactorVerification
+                      ? 'bg-green-100 text-green-600'
+                      : 'bg-red-100 text-red-600'
+                  ]"
                 >
-      
-                  <!-- USER -->
-                  <td class="td flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-indigo-500 text-white flex items-center justify-center">
-                      {{ user?.name?.charAt(0) }}
-                    </div>
-      
-                    <div>
-                      <p class="font-semibold">{{ user?.name }}</p>
-                      <p class="text-gray-400 text-xs">{{ user?.email }}</p>
-                    </div>
-                  </td>
-      
-                  
-                  <!-- WALLETS -->
-                  <td class="td">
-                      {{ user?.country }}
-                    </td>
-                    
-                    <!-- BALANCE -->
-                    <td class="td font-semibold">
-                      {{ user?.phone}}
-                    </td>
-                  <!-- STATUS -->
-                  <td class="td w-[100px_!important]">
-                    <span
-                      :class="[
-                        'px-2 py-1 rounded text-xs font-semibold w-[200px]',
-                        user?.twoFactorVerification
-                          ? 'bg-green-100 text-green-600'
-                          : 'bg-red-100 text-red-600'
-                      ]"
-                    >
-    
-                      {{ user?.twoFactorVerification ? 'verified' : 'not verified' }}
-                    </span>
-    
-                  </td>
-      
-                  <!-- ACTIONS -->
-                  <td class="td text-right">
-      
-                    <div class="flex  gap-2">
-      
-                      <!-- View -->
-                      <button class="action-btn" @click="navigateTo(`/dashboard/admin/user/${user?._id}`)">
-                        <Eye class="icon"/>
-                      </button>
-      
-                      <!-- Fund -->
-                      <button class="action-btn"
-                      @click="openUser(user)">
-                        <Wallet class="icon"/>
-                      </button>
-      
-                      <!-- Block -->
-                      <button class="action-btn text-red-500">
-                        <Ban class="icon"/>
-                      </button>
+                  {{ user?.twoFactorVerification ? 'verified' : 'not verified' }}
+                </span>
+              </td>
 
-                      <td class="text-center">
-                        <button
-                          @click="toggleGold(user)"
-                          :disabled="togglingId === user._id"
-                          class="relative inline-flex h-6 w-11 items-center rounded-full transition"
-                          :class="user.canTradeGold ? 'bg-green-500' : 'bg-gray-300'"
-                        >
-                          <span
-                            class="inline-block h-4 w-4 transform rounded-full bg-white transition"
-                            :class="user.canTradeGold ? 'translate-x-6' : 'translate-x-1'"
-                          />
-                        </button>
-                      </td>
-      
-                    </div>
-      
-                  </td>
-      
-                </tr>
-  
-          </tbody>
-  
+              <!-- GOLD TRADING TOGGLE -->
+              <td class="td text-center">
+                <button
+                  @click="toggleGold(user)"
+                  :disabled="togglingId === user._id"
+                  class="relative inline-flex h-6 w-11 items-center rounded-full transition disabled:opacity-50"
+                  :class="user.canTradeGold ? 'bg-green-500' : 'bg-gray-300'"
+                >
+                  <span
+                    class="inline-block h-4 w-4 transform rounded-full bg-white transition"
+                    :class="user.canTradeGold ? 'translate-x-6' : 'translate-x-1'"
+                  />
+                </button>
+              </td>
+
+              <!-- ACTIONS -->
+              <td class="td text-right">
+                <div class="flex gap-2 justify-end">
+
+                  <button
+                    class="action-btn"
+                    @click="navigateTo(`/dashboard/admin/user/${user?._id}`)"
+                  >
+                    <Eye class="icon"/>
+                  </button>
+
+                  <button
+                    class="action-btn"
+                    @click="openUser(user)"
+                  >
+                    <Wallet class="icon"/>
+                  </button>
+
+                  <button class="action-btn text-red-500">
+                    <Ban class="icon"/>
+                  </button>
+
+                </div>
+              </td>
+
+            </tr>
+          </template>
+
+        </tbody>
         </table>
+
   
         <!-- EMPTY -->
         <div v-if="!filteredUsers.length" class="p-6 text-center text-gray-500">
