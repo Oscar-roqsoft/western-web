@@ -55,7 +55,7 @@
     </div>
 
     <!-- Balance and Crypto Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6" v-if="pinia.state.user.name !== 'admin'">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6" v-if="pinia.state.user?.name !== 'admin'">
 
         <!-- Main Account Balance Card -->
         <div class="bg-white rounded-xl shadow-md border border-gray-100 p-5 md:col-span-1 relative overflow-hidden">
@@ -442,7 +442,7 @@
   const loadingBalance = ref(false)
   const loadingCoins = ref(false)
     // Dynamic user data
-  const userName = ref(pinia.state.user?.name)
+    const userName = computed(() => pinia.state.user?.name || 'User')
 
 
   // Dynamic date
