@@ -129,7 +129,7 @@
           </div>
         </div>
         <NuxtLink
-          to="/dashboard/support"
+          @click="openTawkChat"
           class="bg-white text-amber-700 hover:bg-amber-50 px-4 py-2 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition"
         >
           <MessageCircle class="w-4 h-4" />

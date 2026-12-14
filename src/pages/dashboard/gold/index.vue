@@ -305,7 +305,7 @@
   import { fetchCryptoBal } from '~/composables/actions/index'
 
   definePageMeta({
-  middleware: ['auth', 'goldAccess']   // auth = your existing auth middleware
+  middleware: ['goldAccess']   
 })
   
   const pinia = useStore()
