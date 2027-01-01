@@ -670,7 +670,7 @@
     definePageMeta(
         {
         layout: 'custom',
-        middleware: ["auth"],
+        
         }
     );
 
@@ -688,12 +688,6 @@
 })
 
 useHead({
-  link: [
-    {
-      rel: 'canonical',
-      href: 'https://quantumsystemsweb3.com/'
-    }
-  ],
   script: [
     {
       key: 'website-schema',
@@ -704,6 +698,17 @@ useHead({
         name: 'Quantum Systems Web3',
         alternateName: 'QuantumSystemsWeb3',
         url: 'https://quantumsystemsweb3.com/'
+      })
+    },
+    {
+      key: 'organization-schema',
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: 'Quantum Systems Web3',
+        url: 'https://quantumsystemsweb3.com/',
+        logo: 'https://quantumsystemsweb3.com/logo.png'
       })
     }
   ]

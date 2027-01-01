@@ -56,23 +56,24 @@ Button: {
 const path = ref(route.currentRoute.value.path)
 
 onMounted(() => {
-  pinia.clearUser()
-  const loginTime = Number(localStorage.getItem("loginTime"));
+  const loginTime = Number(localStorage.getItem('loginTime'))
 
-  if (!loginTime) return;
+  if (!loginTime) return
 
-  const maxSession = 15 * 60 * 1000; // 15 minutes
+  const maxSession = 15 * 60 * 1000
 
-  const isDashboardRoute = path.value.startsWith("/dashboard");
+  const isDashboardRoute = route.path.startsWith('/dashboard')
 
-  if (isDashboardRoute && Date.now() - loginTime >= maxSession) {
-    localStorage.removeItem("loginTime");
-    pinia.logout();
-    navigateTo("/login");
+  const sessionExpired = Date.now() - loginTime >= maxSession
+
+  if (isDashboardRoute && sessionExpired) {
+    localStorage.removeItem('loginTime')
+
+    pinia.logout()
+
+    navigateTo('/login')
   }
-
- 
-});
+})
 
 
 
