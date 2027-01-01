@@ -676,14 +676,23 @@
 
     useSeoMeta({
   title: 'Quantum Systems Web3 | Official Website',
+
   description:
-    'Explore Quantum Systems Web3, its platform, technology, and services.',
+    'Visit the official Quantum Systems Web3 website to explore our digital platform, blockchain technology and available services.',
+
   ogTitle: 'Quantum Systems Web3 | Official Website',
+
   ogDescription:
-    'Learn about Quantum Systems Web3 and the services offered on its official website.',
+    'Explore the official Quantum Systems Web3 platform and its available services.',
+
   ogUrl: 'https://quantumsystemsweb3.com/',
+
   ogType: 'website',
+
+  ogSiteName: 'Quantum Systems Web3',
+
   twitterCard: 'summary_large_image',
+
   robots: 'index, follow'
 })
 
